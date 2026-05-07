@@ -1,0 +1,16 @@
+List<Integer> numbers = new List<Integer>{64, 25, 12, 22, 11};
+Integer n = numbers.size();
+
+for (Integer i = 0; i < n - 1; i++) {
+    Integer minIdx = i;
+    for (Integer j = i + 1; j < n; j++) {
+        if (numbers[j] < numbers[minIdx]) {
+            minIdx = j;
+        }
+    }
+    Integer temp = numbers[minIdx];
+    numbers[minIdx] = numbers[i];
+    numbers[i] = temp;
+}
+
+System.debug('Sorted List: ' + numbers);
